@@ -1,0 +1,29 @@
+# Builds and tests the Java and Angular code, then runs the end-to-end tests on localhost and on Docker.
+# Not run here: SonarQube (needs a server) and the native builds (long).
+
+name: Build
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test and package, Java and Angular
+        run: |
+          ./jeka test pack
+      - name: End-to-end tests on localhost
+        run: |
+          ./jeka e2eTest
+      - name: End-to-end tests on Docker
+        run: |
+          ./jeka e2eTest custom: e2eTestOnDocker=true
