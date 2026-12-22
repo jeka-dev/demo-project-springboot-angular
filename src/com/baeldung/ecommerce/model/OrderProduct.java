@@ -1,5 +1,6 @@
 package com.baeldung.ecommerce.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
@@ -20,6 +21,8 @@ public class OrderProduct {
         super();
     }
 
+    // Not for JSON: with '-parameters', Jackson would use this constructor instead of the no-arg one
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     public OrderProduct(Order order, Product product, Integer quantity) {
         pk = new OrderProductPK();
         pk.setOrder(order);
