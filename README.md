@@ -138,8 +138,8 @@ See [documentation](https://jeka-dev.github.io/jeka/reference/kbeans-docker/) fo
 
 ## How it works
 
-- [jeka.properties](jeka.properties): JeKa and Java versions, the plugins (`springboot`, `nodeJs`, `jacoco`, `sonarqube`)
-  and their settings. The `nodeJs` KBean builds the Angular app of [app-js](app-js) with `buildCmd`, copies it in the
+- [jeka.properties](jeka.properties): JeKa and Java versions, the plugins (`springboot`, `nodejs`, `jacoco`, `sonarqube`)
+  and their settings. The `nodejs` KBean builds the Angular app of [app-js](app-js) with `buildCmd`, copies it in the
   `static` resources of the jar, and runs its tests with `testCmd` after the Java tests.
 - [jeka.project.deps](jeka.project.deps): the Java dependencies, with the Spring Boot BOM.
 - [jeka-src/Custom.java](jeka-src/Custom.java): SonarQube for JS, end-to-end tests, Docker image customization.
